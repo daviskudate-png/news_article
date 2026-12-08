@@ -22,13 +22,11 @@ def count_specific_word(text, search_word):
 def identify_most_common_word(text):
     words = re.findall(r"\b[a-zA-Z]+\b", text.lower())
 
-    if not words:
+    if words:
+        word_counts = Counter(words)
+        return word_counts.most_common(1)[0][0]
+    else:
         return None
-
-    word_counts = Counter(words)
-
-    return word_counts.most_common(1)[0][0]
-
 
 
 def calculate_average_word_length(text):
@@ -47,7 +45,7 @@ def calculate_average_word_length(text):
 
 def count_paragraphs(text):
     if not text.strip():
-        return 0
+        return 1
 
     paragraphs = re.split(r"\n\s*\n", text.strip())
 
@@ -63,7 +61,7 @@ def count_paragraphs(text):
 
 def count_sentences(text):
     if not text.strip():
-        return 0
+        return 1
 
     sentences = re.split(r"[.!?]+", text.strip())
 
@@ -74,7 +72,6 @@ def count_sentences(text):
             count += 1
 
     return count
-
 
 if __name__ == "__main__":
 
