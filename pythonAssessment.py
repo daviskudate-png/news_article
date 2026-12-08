@@ -2,20 +2,22 @@
 import re
 from collections import Counter
 
-with open("News Article for Python Assessment.txt", "r", encoding="utf-8-sig") as file:
-    article_text = file.read()
 
-print("News article successfully loaded!")
 
 def count_specific_word(text, search_word):
-    count = text.lower().count(search_word.lower())
+    words = re.findall(r"\b[a-zA-Z]+\b", text.lower())
+    search_word = search_word.lower()
+
+    count = 0
+    index = 0
+
+    while index < len(words):
+        if words[index] == search_word:
+            count += 1
+        index += 1
+
     return count
 
-word = input("Enter a word to search for: ")
-
-result = count_specific_word(article_text, word)
-
-print("The word", word, "appears", result, "times.")
 
 def identify_most_common_word(text):
     words = re.findall(r"\b[a-zA-Z]+\b", text.lower())
@@ -25,14 +27,8 @@ def identify_most_common_word(text):
 
     word_counts = Counter(words)
 
-    most_common = word_counts.most_common(1)
+    return word_counts.most_common(1)[0][0]
 
-    return most_common[0][0]
-
-
-common_word = identify_most_common_word(article_text)
-
-print("The most common word is:", common_word)
 
 
 def calculate_average_word_length(text):
@@ -46,19 +42,12 @@ def calculate_average_word_length(text):
     for word in words:
         total_length += len(word)
 
-    average = total_length / len(words)
-
-    return float(average)
-
-
-average_length = calculate_average_word_length(article_text)
-
-print("Average word length:", average_length)
+    return total_length / len(words)
 
 
 def count_paragraphs(text):
-    if text == "":
-        return 1
+    if not text.strip():
+        return 0
 
     paragraphs = re.split(r"\n\s*\n", text.strip())
 
@@ -70,16 +59,13 @@ def count_paragraphs(text):
 
     return count
 
-paragraph_count = count_paragraphs(article_text)
-
-print("Number of paragraphs:", paragraph_count)
 
 
 def count_sentences(text):
-    if text == "":
-        return 1
+    if not text.strip():
+        return 0
 
-    sentences = re.split(r"[.!?]+", text)
+    sentences = re.split(r"[.!?]+", text.strip())
 
     count = 0
 
@@ -89,6 +75,27 @@ def count_sentences(text):
 
     return count
 
-sentence_count = count_sentences(article_text)
 
-print("Number of sentences:", sentence_count)
+if __name__ == "__main__":
+
+    with open("News Article for Python Assessment.txt", "r", encoding="utf-8-sig") as file:
+        article_text = file.read()
+
+    print("News article successfully loaded!")
+
+    word = input("Enter a word to search for: ")
+
+    result = count_specific_word(article_text, word)
+    print("The word", word, "appears", result, "times.")
+
+    common_word = identify_most_common_word(article_text)
+    print("The most common word is:", common_word)
+
+    average_length = calculate_average_word_length(article_text)
+    print("Average word length:", average_length)
+
+    paragraph_count = count_paragraphs(article_text)
+    print("Number of paragraphs:", paragraph_count)
+
+    sentence_count = count_sentences(article_text)
+    print("Number of sentences:", sentence_count)
